@@ -1,12 +1,13 @@
 const express = require("express");
 const {
     Client,
-    GatewayIntentBits,
-    PermissionsBitField
+    GatewayIntentBits
 } = require("discord.js");
 
 const TOKEN = process.env.TOKEN;
 const PORT = process.env.PORT || 3000;
+
+const OWNER_ID = "989240557400375396";
 
 const app = express();
 
@@ -28,18 +29,16 @@ const client = new Client({
 });
 
 client.once("ready", () => {
+
     console.log(`✅ Logged in as ${client.user.tag}`);
+
 });
 
 client.on("messageCreate", async (message) => {
 
     if (message.author.bot) return;
 
-    if (
-        !message.member.permissions.has(
-            PermissionsBitField.Flags.Administrator
-        )
-    ) return;
+    if (message.author.id !== OWNER_ID) return;
 
     if (!message.content.startsWith("!bc ")) return;
 
@@ -58,13 +57,7 @@ client.on("messageCreate", async (message) => {
 
         try {
 
-            await member.send(
-`👻 Ghost City
-
-📢 رسالة من الإدارة
-
-${text}`
-            );
+            await member.send(text);
 
             sent++;
 
